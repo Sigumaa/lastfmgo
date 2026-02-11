@@ -17,13 +17,14 @@ type Client struct {
 	baseURL    string
 	httpClient *http.Client
 
-	User   *UserService
-	Artist *ArtistService
-	Album  *AlbumService
-	Track  *TrackService
-	Chart  *ChartService
-	Tag    *TagService
-	Geo    *GeoService
+	User    *UserService
+	Artist  *ArtistService
+	Album   *AlbumService
+	Track   *TrackService
+	Chart   *ChartService
+	Tag     *TagService
+	Geo     *GeoService
+	Library *LibraryService
 }
 
 func New(apiKey string, opts ...Option) (*Client, error) {
@@ -64,6 +65,7 @@ func New(apiKey string, opts ...Option) (*Client, error) {
 	client.Chart = &ChartService{client: client}
 	client.Tag = &TagService{client: client}
 	client.Geo = &GeoService{client: client}
+	client.Library = &LibraryService{client: client}
 
 	return client, nil
 }
