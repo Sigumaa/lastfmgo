@@ -78,6 +78,42 @@ func TestStreamableUnmarshalJSONShouldDecodeObject(t *testing.T) {
 	}
 }
 
+func TestRecentTracksShouldDecodeWithStringStreamable(t *testing.T) {
+	t.Parallel()
+
+	body := []byte(`{
+		"recenttracks": {
+			"track": [
+				{
+					"name": "Believe",
+					"artist": {"#text": "Cher", "mbid": ""},
+					"album": {"#text": "Believe", "mbid": ""},
+					"streamable": "0",
+					"image": [{"#text": "https://example.com/img.png", "size": "small"}],
+					"date": {"uts": "1234567890", "#text": "12 Feb 2026, 12:00"},
+					"url": "https://example.com",
+					"mbid": ""
+				}
+			],
+			"@attr": {"user": "alice", "page": "1", "perPage": "1", "totalPages": "1", "total": "1"}
+		}
+	}`)
+
+	var resp UserGetRecentTracksResponse
+	if err := json.Unmarshal(body, &resp); err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if len(resp.RecentTracks.Track) != 1 {
+		t.Fatalf("unexpected track count: got=%d want=1", len(resp.RecentTracks.Track))
+	}
+	if resp.RecentTracks.Track[0].Name != "Believe" {
+		t.Fatalf("unexpected track name: got=%q want=%q", resp.RecentTracks.Track[0].Name, "Believe")
+	}
+	if resp.RecentTracks.Track[0].Streamable.Text != "0" {
+		t.Fatalf("unexpected streamable: got=%q want=%q", resp.RecentTracks.Track[0].Streamable.Text, "0")
+	}
+}
+
 func TestOneOrManyUnmarshalJSONShouldReturnErrorForInvalidJSON(t *testing.T) {
 	t.Parallel()
 

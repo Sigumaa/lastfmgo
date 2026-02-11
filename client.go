@@ -16,6 +16,8 @@ type Client struct {
 	apiKey     string
 	baseURL    string
 	httpClient *http.Client
+
+	User *UserService
 }
 
 func New(apiKey string, opts ...Option) (*Client, error) {
@@ -48,6 +50,8 @@ func New(apiKey string, opts ...Option) (*Client, error) {
 	if client.httpClient == nil {
 		return nil, fmt.Errorf("http client is required: %w", ErrInvalidParameter)
 	}
+
+	client.User = &UserService{client: client}
 
 	return client, nil
 }
