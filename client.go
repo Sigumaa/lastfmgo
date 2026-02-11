@@ -17,7 +17,8 @@ type Client struct {
 	baseURL    string
 	httpClient *http.Client
 
-	User *UserService
+	User   *UserService
+	Artist *ArtistService
 }
 
 func New(apiKey string, opts ...Option) (*Client, error) {
@@ -52,6 +53,7 @@ func New(apiKey string, opts ...Option) (*Client, error) {
 	}
 
 	client.User = &UserService{client: client}
+	client.Artist = &ArtistService{client: client}
 
 	return client, nil
 }
