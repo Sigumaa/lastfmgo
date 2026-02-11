@@ -145,16 +145,3 @@ func TestDoShouldDecodeOneOrManyWithNumberFieldsInElements(t *testing.T) {
 	}
 }
 
-func TestDoShouldReturnErrorWhenContextIsNil(t *testing.T) {
-	client := newTestClient(t, func(w http.ResponseWriter, r *http.Request) {
-		t.Fatal("request should not be sent when context is nil")
-	})
-
-	_, err := client.Chart.GetTopTracks(nil, ChartGetTopParams{})
-	if err == nil {
-		t.Fatal("expected error, got nil")
-	}
-	if !errors.Is(err, ErrNilContext) {
-		t.Fatalf("expected ErrNilContext, got %v", err)
-	}
-}

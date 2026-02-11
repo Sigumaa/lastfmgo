@@ -4,7 +4,7 @@ import (
 	"errors"
 	"strings"
 
-	"github.com/Sigumaa/lastfmgo"
+	lastfm "github.com/Sigumaa/lastfmgo"
 )
 
 type FailureKind string
@@ -32,8 +32,7 @@ func Classify(err error) FailureKind {
 	}
 
 	if errors.Is(err, lastfm.ErrMissingParameter) ||
-		errors.Is(err, lastfm.ErrInvalidParameter) ||
-		errors.Is(err, lastfm.ErrNilContext) {
+		errors.Is(err, lastfm.ErrInvalidParameter) {
 		return FailureParameter
 	}
 

@@ -18,9 +18,6 @@ type apiErrorEnvelope struct {
 }
 
 func (c *Client) do(ctx context.Context, method string, params url.Values, out any) error {
-	if ctx == nil {
-		return fmt.Errorf("build request context: %w", ErrNilContext)
-	}
 	if strings.TrimSpace(method) == "" {
 		return fmt.Errorf("method is required: %w", ErrMissingParameter)
 	}

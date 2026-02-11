@@ -8,7 +8,6 @@ import (
 var (
 	ErrMissingParameter = errors.New("missing required parameter")
 	ErrInvalidParameter = errors.New("invalid parameter")
-	ErrNilContext       = errors.New("context is nil")
 	ErrHTTPResponse     = errors.New("http response status is not successful")
 )
 
