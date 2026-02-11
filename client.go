@@ -22,6 +22,7 @@ type Client struct {
 	Album  *AlbumService
 	Track  *TrackService
 	Chart  *ChartService
+	Tag    *TagService
 }
 
 func New(apiKey string, opts ...Option) (*Client, error) {
@@ -60,6 +61,7 @@ func New(apiKey string, opts ...Option) (*Client, error) {
 	client.Album = &AlbumService{client: client}
 	client.Track = &TrackService{client: client}
 	client.Chart = &ChartService{client: client}
+	client.Tag = &TagService{client: client}
 
 	return client, nil
 }
