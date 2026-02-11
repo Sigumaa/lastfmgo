@@ -19,6 +19,7 @@ type Client struct {
 
 	User   *UserService
 	Artist *ArtistService
+	Album  *AlbumService
 }
 
 func New(apiKey string, opts ...Option) (*Client, error) {
@@ -54,6 +55,7 @@ func New(apiKey string, opts ...Option) (*Client, error) {
 
 	client.User = &UserService{client: client}
 	client.Artist = &ArtistService{client: client}
+	client.Album = &AlbumService{client: client}
 
 	return client, nil
 }
